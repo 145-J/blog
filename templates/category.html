@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ category }} - 博客{% endblock %}
+{% block content %}
+
+<h2>分类：{{ category }}</h2>
+<ul class="post-list">
+  {% for post in posts %}
+  <li>
+    <span class="date">{{ post.date }}</span>
+    <a class="title" href="{{ base_path }}posts/{{ post.slug }}.html">{{ post.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

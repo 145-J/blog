@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - 博客{% endblock %}
+{% block content %}
+
+<article class="post">
+  <div class="post-header">
+    <h1>{{ post.title }}</h1>
+    <div class="meta">
+      <time>{{ post.date }}</time>
+      {% if post.categories %}
+      &middot;
+      {% for cat in post.categories %}
+      <a href="{{ base_path }}categories/{{ cat }}.html">{{ cat }}</a>{% if not loop.last %} / {% endif %}
+      {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+  <div class="content">
+    {{ post.content }}
+  </div>
+</article>
+
+{% endblock %}

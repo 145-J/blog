@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于这个博客 - 博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../feed.xml">
+</head>
+<body>
+  <header>
+    <h1><a href="../">博客</a></h1>
+    <nav>
+      <a href="../">首页</a>
+      
+      <a href="../categories/技术.html">技术</a>
+      
+      <a href="../categories/生活.html">生活</a>
+      
+      <a href="../categories/笔记.html">笔记</a>
+      
+    </nav>
+  </header>
+  <main>
+    
+
+<article class="post">
+  <div class="post-header">
+    <h1>关于这个博客</h1>
+    <div class="meta">
+      <time>2024-06-15</time>
+      
+      &middot;
+      
+      <a href="../categories/生活.html">生活</a>
+      
+      
+    </div>
+  </div>
+  <div class="content">
+    <p>本站是一个极简风格的静态博客。</p>
+<h2>技术栈</h2>
+<ul>
+<li><strong>内容</strong>：Markdown</li>
+<li><strong>生成</strong>：Python 脚本</li>
+<li><strong>样式</strong>：BearBlog 风格手写 CSS</li>
+<li><strong>部署</strong>：纯静态 HTML</li>
+</ul>
+<h2>为什么这么简陋</h2>
+<blockquote>
+<p>好的设计是尽可能少的设计。</p>
+</blockquote>
+<p>没有 JavaScript，没有数据库，没有构建工具链。打开页面就是内容，仅此而已。</p>
+<p>这也是 <a href="https://bearblog.dev">BearBlog</a> 的理念——<strong>让文字回归文字</strong>。</p>
+<h2>写作方式</h2>
+<p>直接在 <code>posts/</code> 目录下新建 <code>.md</code> 文件，写入：</p>
+<div class="codehilite"><pre><span></span><code>---
+title: 文章标题
+date: 2024-06-15
+<span class="gu">categories: [分类A, 分类B]</span>
+<span class="gu">---</span>
+
+正文内容...
+</code></pre></div>
+
+<p>然后运行 <code>python generate.py</code> 即可更新站点。</p>
+  </div>
+</article>
+
+
+  </main>
+  <footer>
+    <p>Powered by bearblog-style static generator</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}博客{% endblock %}
+{% block content %}
+
+{% if intro %}
+<div class="intro">
+  {{ intro }}
+</div>
+{% endif %}
+
+<h2>所有文章</h2>
+<ul class="post-list">
+  {% for post in posts %}
+  <li>
+    <span class="date">{{ post.date }}</span>
+    <a class="title" href="{{ base_path }}posts/{{ post.slug }}.html">{{ post.title }}</a>
+    {% if post.categories %}
+    <span class="categories">
+      {% for cat in post.categories %}
+      <a href="{{ base_path }}categories/{{ cat }}.html">{{ cat }}</a>{% if not loop.last %} / {% endif %}
+      {% endfor %}
+    </span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
