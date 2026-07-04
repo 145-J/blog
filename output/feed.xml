@@ -1,238 +1,315 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>我的博客</title><link>https://example.com</link><description>我的博客 - RSS Feed</description><language>zh-CN</language><atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml" /><item><title>Python 实用技巧</title><link>https://example.com/posts/python-实用技巧.html</link><guid>https://example.com/posts/python-实用技巧.html</guid><description>&amp;lt;p&amp;gt;整理一些日常用到的 Python 小技巧。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;1. 解包赋值&amp;lt;/h2&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="n"&amp;gt;a&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;rest&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;[&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;3&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;4&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;5&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;]&amp;lt;/span&amp;gt;
-&amp;lt;span class="c1"&amp;gt;# a=1, b=2, rest=[3,4,5]&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;h2&amp;gt;2. 字典合并&amp;lt;/h2&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="n"&amp;gt;d1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;{&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;&amp;amp;quot;a&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;:&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="s2"&amp;gt;&amp;amp;quot;b&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;:&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;}&amp;lt;/span&amp;gt;
-&amp;lt;span class="n"&amp;gt;d2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;{&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;&amp;amp;quot;c&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;:&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;3&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="s2"&amp;gt;&amp;amp;quot;d&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;:&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;4&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;}&amp;lt;/span&amp;gt;
-&amp;lt;span class="n"&amp;gt;merged&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;{&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;**&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;d1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;**&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;d2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;}&amp;lt;/span&amp;gt;
-&amp;lt;span class="c1"&amp;gt;# {&amp;amp;#39;a&amp;amp;#39;: 1, &amp;amp;#39;b&amp;amp;#39;: 2, &amp;amp;#39;c&amp;amp;#39;: 3, &amp;amp;#39;d&amp;amp;#39;: 4}&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;h2&amp;gt;3. 推导式&amp;lt;/h2&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="n"&amp;gt;squares&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;[&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;**&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;2&amp;lt;/span&amp;gt; &amp;lt;span class="k"&amp;gt;for&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt; &amp;lt;span class="ow"&amp;gt;in&amp;lt;/span&amp;gt; &amp;lt;span class="nb"&amp;gt;range&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;10&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt; &amp;lt;span class="k"&amp;gt;if&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;%&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;==&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;0&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;]&amp;lt;/span&amp;gt;
-&amp;lt;span class="c1"&amp;gt;# [0, 4, 16, 36, 64]&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;h2&amp;gt;4. with 上下文管理&amp;lt;/h2&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="kn"&amp;gt;from&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nn"&amp;gt;contextlib&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="kn"&amp;gt;import&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;contextmanager&amp;lt;/span&amp;gt;
-
-&amp;lt;span class="nd"&amp;gt;@contextmanager&amp;lt;/span&amp;gt;
-&amp;lt;span class="k"&amp;gt;def&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;timer&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;():&amp;lt;/span&amp;gt;
-    &amp;lt;span class="kn"&amp;gt;import&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nn"&amp;gt;time&amp;lt;/span&amp;gt;
-    &amp;lt;span class="n"&amp;gt;start&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;time&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;time&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;()&amp;lt;/span&amp;gt;
-    &amp;lt;span class="k"&amp;gt;yield&amp;lt;/span&amp;gt;
-    &amp;lt;span class="nb"&amp;gt;print&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="sa"&amp;gt;f&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;&amp;amp;quot;耗时: &amp;lt;/span&amp;gt;&amp;lt;span class="si"&amp;gt;{&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;time&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;time&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;()&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;-&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;start&amp;lt;/span&amp;gt;&amp;lt;span class="si"&amp;gt;:&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;.2f&amp;lt;/span&amp;gt;&amp;lt;span class="si"&amp;gt;}&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;s&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
-
-&amp;lt;span class="k"&amp;gt;with&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;timer&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;():&amp;lt;/span&amp;gt;
-    &amp;lt;span class="nb"&amp;gt;sum&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="nb"&amp;gt;range&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;1000000&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;))&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>我的博客</title><link>https://example.com</link><description>我的博客 - RSS Feed</description><language>zh-CN</language><atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml" /><item><title>多层感知机（MLP）正向与反向传播学习笔记</title><link>https://example.com/posts/多层感知机mlp正向与反向传播学习笔记.html</link><guid>https://example.com/posts/多层感知机mlp正向与反向传播学习笔记.html</guid><description>&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;一、网络结构总览&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;&amp;lt;img alt="MLP网络结构图" src="神经网络正反传播1.png" /&amp;gt;&amp;lt;/p&amp;gt;
 &amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;掌握这些技巧可以让代码更简洁、更 Pythonic。&amp;lt;/p&amp;gt;
-&amp;lt;/blockquote&amp;gt;</description><pubDate>Tue, 25 Jun 2024 00:00:00 +0000</pubDate></item><item><title>近期读书笔记</title><link>https://example.com/posts/近期读书笔记.html</link><guid>https://example.com/posts/近期读书笔记.html</guid><description>&amp;lt;p&amp;gt;最近读了几本书，记录一些感想。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;《百年孤独》&amp;lt;/h2&amp;gt;
-&amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;多年以后，面对行刑队，奥雷里亚诺·布恩迪亚上校将会回想起父亲带他去见识冰块的那个遥远的下午。&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;参数矩阵：&amp;lt;code&amp;gt;w1: [784, 100]&amp;lt;/code&amp;gt;　&amp;lt;code&amp;gt;b1: [1, 100]&amp;lt;/code&amp;gt;　&amp;lt;code&amp;gt;w2: [100, 10]&amp;lt;/code&amp;gt;　&amp;lt;code&amp;gt;b2: [1, 10]&amp;lt;/code&amp;gt;&amp;lt;/p&amp;gt;
 &amp;lt;/blockquote&amp;gt;
-&amp;lt;p&amp;gt;经典的开头。魔幻现实主义的力量在于，&amp;lt;strong&amp;gt;现实和幻想之间没有界限&amp;lt;/strong&amp;gt;。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;《设计模式》&amp;lt;/h2&amp;gt;
+&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;二、正向传播（Forward Propagation）&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;正向传播是&amp;lt;strong&amp;gt;从输入到输出&amp;lt;/strong&amp;gt;逐层计算的过程。&amp;lt;/p&amp;gt;
+&amp;lt;h3&amp;gt;步骤详解&amp;lt;/h3&amp;gt;
 &amp;lt;table&amp;gt;
 &amp;lt;thead&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;th&amp;gt;模式&amp;lt;/th&amp;gt;
-&amp;lt;th&amp;gt;用途&amp;lt;/th&amp;gt;
-&amp;lt;th&amp;gt;难度&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;步骤&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;操作&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;输入&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;计算&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;输出&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;说明&amp;lt;/th&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/thead&amp;gt;
 &amp;lt;tbody&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;单例&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;全局唯一实例&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;⭐&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 1&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;线性变换&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l1 &amp;lt;code&amp;gt;[1,784]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l1 · w1 + b1&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l2 &amp;lt;code&amp;gt;[1,100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;输入层加权求和，送入隐藏层&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;工厂&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;对象创建&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;⭐⭐&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 2&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;激活函数&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l2 &amp;lt;code&amp;gt;[1,100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;relu(l2)&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l2' &amp;lt;code&amp;gt;[1,100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;非线性变换，得到隐藏层激活输出&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;观察者&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;事件通知&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;⭐⭐&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 3&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;线性变换&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l2' &amp;lt;code&amp;gt;[1,100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l2' · w2 + b2&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l3 &amp;lt;code&amp;gt;[1,10]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;隐藏层输出加权求和，得到最终输出&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;策略&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;算法替换&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;⭐⭐⭐&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 4&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;计算损失&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;l3 &amp;lt;code&amp;gt;[1,10]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;MSE / CrossEntropy&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;loss&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;输出与标签比较，计算误差&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/tbody&amp;gt;
 &amp;lt;/table&amp;gt;
-&amp;lt;p&amp;gt;代码示例：&amp;lt;/p&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="c1"&amp;gt;// 单例模式&amp;lt;/span&amp;gt;
-&amp;lt;span class="kd"&amp;gt;public&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;class&amp;lt;/span&amp;gt; &amp;lt;span class="nc"&amp;gt;Singleton&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;{&amp;lt;/span&amp;gt;
-&amp;lt;span class="w"&amp;gt;    &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;private&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;static&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;final&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;Singleton&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;instance&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="k"&amp;gt;new&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;Singleton&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;();&amp;lt;/span&amp;gt;
-&amp;lt;span class="w"&amp;gt;    &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;private&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;Singleton&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;()&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;{}&amp;lt;/span&amp;gt;
-&amp;lt;span class="w"&amp;gt;    &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;public&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="kd"&amp;gt;static&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;Singleton&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;getInstance&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;()&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;{&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="k"&amp;gt;return&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;instance&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;;&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;}&amp;lt;/span&amp;gt;
-&amp;lt;span class="p"&amp;gt;}&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;</description><pubDate>Thu, 20 Jun 2024 00:00:00 +0000</pubDate></item><item><title>关于这个博客</title><link>https://example.com/posts/关于这个博客.html</link><guid>https://example.com/posts/关于这个博客.html</guid><description>&amp;lt;p&amp;gt;本站是一个极简风格的静态博客。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;技术栈&amp;lt;/h2&amp;gt;
+&amp;lt;h3&amp;gt;正向传播流程图&amp;lt;/h3&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;   l1 [1,784]                     l1 = 输入图像（784 像素）
+      │
+      ▼
+   l1 · w1 + b1                  矩阵乘法 [1,784] × [784,100] = [1,100]
+      │                          加上偏置
+      ▼
+   l2 [1,100]                    隐藏层加权和
+      │
+      ▼
+   relu(l2)                      非线性激活: max(0, x)
+      │
+      ▼
+   l2&amp;amp;#39; [1,100]                   隐藏层激活输出
+      │
+      ▼
+   l2&amp;amp;#39; · w2 + b2                 矩阵乘法 [1,100] × [100,10] = [1,10]
+      │                          加上偏置
+      ▼
+   l3 [1,10]                     输出层结果（10个类别的原始得分）
+      │
+      ▼
+   与标签比较 → 计算 loss
+&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
+
+&amp;lt;h3&amp;gt;关键理解&amp;lt;/h3&amp;gt;
 &amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;内容&amp;lt;/strong&amp;gt;：Markdown&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;生成&amp;lt;/strong&amp;gt;：Python 脚本&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;样式&amp;lt;/strong&amp;gt;：BearBlog 风格手写 CSS&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;部署&amp;lt;/strong&amp;gt;：纯静态 HTML&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;&amp;lt;code&amp;gt;l1 · w1&amp;lt;/code&amp;gt;&amp;lt;/strong&amp;gt;：&amp;lt;code&amp;gt;[1,784] @ [784,100] → [1,100]&amp;lt;/code&amp;gt;，每个隐藏神经元接收 784 个输入的加权和&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;&amp;lt;code&amp;gt;relu&amp;lt;/code&amp;gt;&amp;lt;/strong&amp;gt;：&amp;lt;code&amp;gt;max(0, x)&amp;lt;/code&amp;gt;，将负值置零，引入非线性，否则多层 = 单层&amp;lt;/li&amp;gt;
+&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;&amp;lt;code&amp;gt;l2' · w2&amp;lt;/code&amp;gt;&amp;lt;/strong&amp;gt;：&amp;lt;code&amp;gt;[1,100] @ [100,10] → [1,10]&amp;lt;/code&amp;gt;，每个输出神经元接收 100 个隐藏信号的加权和&amp;lt;/li&amp;gt;
 &amp;lt;/ul&amp;gt;
-&amp;lt;h2&amp;gt;为什么这么简陋&amp;lt;/h2&amp;gt;
-&amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;好的设计是尽可能少的设计。&amp;lt;/p&amp;gt;
-&amp;lt;/blockquote&amp;gt;
-&amp;lt;p&amp;gt;没有 JavaScript，没有数据库，没有构建工具链。打开页面就是内容，仅此而已。&amp;lt;/p&amp;gt;
-&amp;lt;p&amp;gt;这也是 &amp;lt;a href="https://bearblog.dev"&amp;gt;BearBlog&amp;lt;/a&amp;gt; 的理念——&amp;lt;strong&amp;gt;让文字回归文字&amp;lt;/strong&amp;gt;。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;写作方式&amp;lt;/h2&amp;gt;
-&amp;lt;p&amp;gt;直接在 &amp;lt;code&amp;gt;posts/&amp;lt;/code&amp;gt; 目录下新建 &amp;lt;code&amp;gt;.md&amp;lt;/code&amp;gt; 文件，写入：&amp;lt;/p&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;---
-title: 文章标题
-date: 2024-06-15
-&amp;lt;span class="gu"&amp;gt;categories: [分类A, 分类B]&amp;lt;/span&amp;gt;
-&amp;lt;span class="gu"&amp;gt;---&amp;lt;/span&amp;gt;
-
-正文内容...
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;p&amp;gt;然后运行 &amp;lt;code&amp;gt;python generate.py&amp;lt;/code&amp;gt; 即可更新站点。&amp;lt;/p&amp;gt;</description><pubDate>Sat, 15 Jun 2024 00:00:00 +0000</pubDate></item><item><title>技术笔记：静态站点生成</title><link>https://example.com/posts/技术笔记静态站点生成.html</link><guid>https://example.com/posts/技术笔记静态站点生成.html</guid><description>&amp;lt;p&amp;gt;记录一些关于静态站点生成器的思考。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;为什么选择静态博客&amp;lt;/h2&amp;gt;
-&amp;lt;ol&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;速度快&amp;lt;/strong&amp;gt; — 无需后端处理，加载即展示&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;安全&amp;lt;/strong&amp;gt; — 没有数据库注入等攻击面&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;低成本&amp;lt;/strong&amp;gt; — 可部署在 GitHub Pages 等免费服务&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;strong&amp;gt;版本控制&amp;lt;/strong&amp;gt; — 所有内容用 Git 管理&amp;lt;/li&amp;gt;
-&amp;lt;/ol&amp;gt;
-&amp;lt;h2&amp;gt;生成流程&amp;lt;/h2&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;Markdown 文件 → 解析 Frontmatter → 渲染 HTML → 输出静态文件
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;h2&amp;gt;技术栈&amp;lt;/h2&amp;gt;
+&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;三、反向传播（Backward Propagation）&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;反向传播是&amp;lt;strong&amp;gt;从输出到输入&amp;lt;/strong&amp;gt;逐层计算梯度的过程，核心是&amp;lt;strong&amp;gt;链式法则&amp;lt;/strong&amp;gt;。&amp;lt;/p&amp;gt;
+&amp;lt;h3&amp;gt;步骤详解&amp;lt;/h3&amp;gt;
 &amp;lt;table&amp;gt;
 &amp;lt;thead&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;th&amp;gt;组件&amp;lt;/th&amp;gt;
-&amp;lt;th&amp;gt;选型&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;步骤&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;变量&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;形状&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;计算公式&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;说明&amp;lt;/th&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/thead&amp;gt;
 &amp;lt;tbody&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;标记语言&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;Markdown&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 1&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;delta1&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[1, 10]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l3 - label&amp;lt;/code&amp;gt;（直接相减）&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;输出层误差 = 预测值 - 真实标签&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;模板引擎&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;Jinja2&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 2&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;w2_delta&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[100, 10]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l2'^T · delta1&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;w2 的梯度 = 激活输出转置 × 输出误差&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;CSS&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;手写极简风格&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 3&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;b2_delta&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[1, 10]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;sum(delta1, axis=0)&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;b2 的梯度 = delta1 求和（或直接取 delta1）&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;构建工具&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;Python 脚本&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 4&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;delta2&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[1, 100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;relu'(l2) * delta1 · w2^T&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;隐藏层误差 = 激活导数 × 误差反向传播&amp;lt;/td&amp;gt;
+&amp;lt;/tr&amp;gt;
+&amp;lt;tr&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 5&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;w1_delta&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[784, 100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l1^T · delta2&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;w1 的梯度 = 输入转置 × 隐藏层误差&amp;lt;/td&amp;gt;
+&amp;lt;/tr&amp;gt;
+&amp;lt;tr&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;strong&amp;gt;Step 6&amp;lt;/strong&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;b1_delta&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;[1, 100]&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;sum(delta2, axis=0)&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;b1 的梯度 = delta2 求和&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/tbody&amp;gt;
 &amp;lt;/table&amp;gt;
-&amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;保持简单，保持高效。&amp;lt;/p&amp;gt;
-&amp;lt;/blockquote&amp;gt;</description><pubDate>Mon, 10 Jun 2024 00:00:00 +0000</pubDate></item><item><title>周末随想</title><link>https://example.com/posts/周末随想.html</link><guid>https://example.com/posts/周末随想.html</guid><description>&amp;lt;p&amp;gt;周末的下午，坐在窗边看书。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;关于节奏&amp;lt;/h2&amp;gt;
-&amp;lt;p&amp;gt;现代生活太快了。&amp;lt;/p&amp;gt;
-&amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;信息过载&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;社交媒体的碎片化&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;永无止境的通知&amp;lt;/li&amp;gt;
-&amp;lt;/ul&amp;gt;
-&amp;lt;p&amp;gt;有时候需要&amp;lt;strong&amp;gt;慢下来&amp;lt;/strong&amp;gt;。&amp;lt;/p&amp;gt;
-&amp;lt;h3&amp;gt;放空&amp;lt;/h3&amp;gt;
-&amp;lt;p&amp;gt;什么也不做，只是发呆。这在现代社会是一种奢侈。&amp;lt;/p&amp;gt;
-&amp;lt;h3&amp;gt;阅读&amp;lt;/h3&amp;gt;
-&amp;lt;p&amp;gt;纸质书的触感是电子屏幕无法替代的。翻页的声音，纸张的质感，墨香——这些都是阅读体验的一部分。&amp;lt;/p&amp;gt;
-&amp;lt;hr /&amp;gt;
-&amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;慢一些，再慢一些。生活不是赛跑。&amp;lt;/p&amp;gt;
-&amp;lt;/blockquote&amp;gt;</description><pubDate>Sat, 08 Jun 2024 00:00:00 +0000</pubDate></item><item><title>Markdown 写作指南</title><link>https://example.com/posts/markdown-写作指南.html</link><guid>https://example.com/posts/markdown-写作指南.html</guid><description>&amp;lt;p&amp;gt;Markdown 是一种轻量级标记语言，适合博客写作。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;基本语法&amp;lt;/h2&amp;gt;
-&amp;lt;h3&amp;gt;标题&amp;lt;/h3&amp;gt;
-&amp;lt;p&amp;gt;使用 &amp;lt;code&amp;gt;#&amp;lt;/code&amp;gt; 表示标题级别：&amp;lt;/p&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="gh"&amp;gt;# 一级标题&amp;lt;/span&amp;gt;
-&amp;lt;span class="gu"&amp;gt;## 二级标题&amp;lt;/span&amp;gt;
-&amp;lt;span class="gu"&amp;gt;### 三级标题&amp;lt;/span&amp;gt;
-&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
-
-&amp;lt;h3&amp;gt;列表&amp;lt;/h3&amp;gt;
-&amp;lt;p&amp;gt;无序列表使用 &amp;lt;code&amp;gt;-&amp;lt;/code&amp;gt;：&amp;lt;/p&amp;gt;
-&amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;项目一&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;项目二&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;项目三&amp;lt;/li&amp;gt;
-&amp;lt;/ul&amp;gt;
-&amp;lt;p&amp;gt;有序列表使用数字：&amp;lt;/p&amp;gt;
-&amp;lt;ol&amp;gt;
-&amp;lt;li&amp;gt;第一步&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;第二步&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;第三步&amp;lt;/li&amp;gt;
-&amp;lt;/ol&amp;gt;
-&amp;lt;h3&amp;gt;链接和图片&amp;lt;/h3&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;[&amp;lt;span class="nt"&amp;gt;链接文本&amp;lt;/span&amp;gt;](&amp;lt;span class="na"&amp;gt;https://example.com&amp;lt;/span&amp;gt;)
-![&amp;lt;span class="nt"&amp;gt;图片描述&amp;lt;/span&amp;gt;](&amp;lt;span class="na"&amp;gt;image.jpg&amp;lt;/span&amp;gt;)
+&amp;lt;h3&amp;gt;反向传播流程图&amp;lt;/h3&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;   l3 [1,10]  对比  label [1,10]
+      │
+      ▼
+   delta1 = l3 - label           [1, 10]  输出层误差
+      │
+      ├──────────────────────────────────┐
+      │                                  │
+      ▼                                  ▼
+   b2_delta = delta1               w2_delta = l2&amp;amp;#39;^T · delta1
+   [1, 10]                         [100, 10]  (外积)
+      │                                  │
+      │    ┌─────────────────────────────┘
+      │    │
+      ▼    ▼
+   delta2 = relu&amp;amp;#39;(l2) * (delta1 · w2^T)
+   [1, 100]
+   relu导数逐元素乘误差反向传播
+      │
+      ├──────────────────────────────────┐
+      │                                  │
+      ▼                                  ▼
+   b1_delta = delta2               w1_delta = l1^T · delta2
+   [1, 100]                        [784, 100]  (外积)
 &amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
 
 &amp;lt;hr /&amp;gt;
-&amp;lt;p&amp;gt;更多内容请参考 &amp;lt;a href="https://daringfireball.net/projects/markdown/"&amp;gt;Markdown 官方文档&amp;lt;/a&amp;gt;。&amp;lt;/p&amp;gt;</description><pubDate>Wed, 05 Jun 2024 00:00:00 +0000</pubDate></item><item><title>你好，世界</title><link>https://example.com/posts/你好世界.html</link><guid>https://example.com/posts/你好世界.html</guid><description>&amp;lt;p&amp;gt;这是我的第一篇博客。&amp;lt;/p&amp;gt;
-&amp;lt;h2&amp;gt;关于这个博客&amp;lt;/h2&amp;gt;
-&amp;lt;p&amp;gt;这是一个极简风格的静态博客，灵感来自 &amp;lt;a href="https://bearblog.dev"&amp;gt;BearBlog&amp;lt;/a&amp;gt;。&amp;lt;/p&amp;gt;
-&amp;lt;h3&amp;gt;特点&amp;lt;/h3&amp;gt;
-&amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;纯静态 HTML，无需数据库&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;Markdown 写作&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;分类管理&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;RSS 订阅&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;响应式设计&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;无 JavaScript 依赖&amp;lt;/li&amp;gt;
-&amp;lt;/ul&amp;gt;
-&amp;lt;h3&amp;gt;代码示例&amp;lt;/h3&amp;gt;
-&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="k"&amp;gt;def&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;hello&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;():&amp;lt;/span&amp;gt;
-    &amp;lt;span class="nb"&amp;gt;print&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="s2"&amp;gt;&amp;amp;quot;Hello, World!&amp;amp;quot;&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
+&amp;lt;h2&amp;gt;四、核心公式推导&amp;lt;/h2&amp;gt;
+&amp;lt;h3&amp;gt;4.1 链式法则的本质&amp;lt;/h3&amp;gt;
+&amp;lt;p&amp;gt;对于三层网络，损失 L 对 w1 的梯度：&amp;lt;/p&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;∂L/∂w1 = ∂L/∂l3 · ∂l3/∂l2&amp;amp;#39; · ∂l2&amp;amp;#39;/∂l2 · ∂l2/∂w1
+         ↑delta1     ↑w2        ↑relu&amp;amp;#39;     ↑l1
 &amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
 
-&amp;lt;h3&amp;gt;引用&amp;lt;/h3&amp;gt;
-&amp;lt;blockquote&amp;gt;
-&amp;lt;p&amp;gt;大道至简。&amp;lt;/p&amp;gt;
-&amp;lt;/blockquote&amp;gt;
-&amp;lt;h3&amp;gt;表格&amp;lt;/h3&amp;gt;
+&amp;lt;p&amp;gt;每一项都有明确的含义：&amp;lt;br /&amp;gt;
+- &amp;lt;code&amp;gt;∂L/∂l3&amp;lt;/code&amp;gt; — 损失对输出的导数 → delta1&amp;lt;br /&amp;gt;
+- &amp;lt;code&amp;gt;∂l3/∂l2'&amp;lt;/code&amp;gt; — 输出对隐藏的导数 → w2^T&amp;lt;br /&amp;gt;
+- &amp;lt;code&amp;gt;∂l2'/∂l2&amp;lt;/code&amp;gt; — 激活函数导数 → relu'(l2)&amp;lt;br /&amp;gt;
+- &amp;lt;code&amp;gt;∂l2/∂w1&amp;lt;/code&amp;gt; — 隐藏层对权重的导数 → l1^T&amp;lt;/p&amp;gt;
+&amp;lt;h3&amp;gt;4.2 relu 导数&amp;lt;/h3&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="nv"&amp;gt;relu&amp;lt;/span&amp;gt;&amp;lt;span class="ss"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="nv"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="ss"&amp;gt;)&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nv"&amp;gt;max&amp;lt;/span&amp;gt;&amp;lt;span class="ss"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;0&amp;lt;/span&amp;gt;,&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nv"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="ss"&amp;gt;)&amp;lt;/span&amp;gt;
+&amp;lt;span class="nv"&amp;gt;relu&amp;lt;/span&amp;gt;&amp;lt;span class="err"&amp;gt;&amp;amp;#39;(x) = 1  (if x &amp;amp;gt; 0)&amp;lt;/span&amp;gt;
+&amp;lt;span class="err"&amp;gt;         = 0  (if x ≤ 0)&amp;lt;/span&amp;gt;
+&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
+
+&amp;lt;h3&amp;gt;4.3 矩阵形状验证&amp;lt;/h3&amp;gt;
 &amp;lt;table&amp;gt;
 &amp;lt;thead&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;th&amp;gt;功能&amp;lt;/th&amp;gt;
-&amp;lt;th&amp;gt;状态&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;操作&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;左矩阵&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;右矩阵&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;结果&amp;lt;/th&amp;gt;
+&amp;lt;th&amp;gt;验证&amp;lt;/th&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/thead&amp;gt;
 &amp;lt;tbody&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;Markdown&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;✅&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l1 · w1&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×784&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;784×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;784 对消 ✓&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;分类&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;✅&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l2' · w2&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;100×10&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×10&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;100 对消 ✓&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;RSS&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;✅&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l2'^T · delta1&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;100×1&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×10&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;100×10&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;外积得到 w2 梯度 ✓&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;tr&amp;gt;
-&amp;lt;td&amp;gt;搜索&amp;lt;/td&amp;gt;
-&amp;lt;td&amp;gt;❌&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;delta1 · w2^T&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×10&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;10×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;误差反传回隐藏层 ✓&amp;lt;/td&amp;gt;
+&amp;lt;/tr&amp;gt;
+&amp;lt;tr&amp;gt;
+&amp;lt;td&amp;gt;&amp;lt;code&amp;gt;l1^T · delta2&amp;lt;/code&amp;gt;&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;784×1&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;1×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;784×100&amp;lt;/td&amp;gt;
+&amp;lt;td&amp;gt;外积得到 w1 梯度 ✓&amp;lt;/td&amp;gt;
 &amp;lt;/tr&amp;gt;
 &amp;lt;/tbody&amp;gt;
-&amp;lt;/table&amp;gt;</description><pubDate>Sat, 01 Jun 2024 00:00:00 +0000</pubDate></item></channel></rss>
+&amp;lt;/table&amp;gt;
+&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;五、Python 代码实现&amp;lt;/h2&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;&amp;lt;span class="kn"&amp;gt;import&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nn"&amp;gt;numpy&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="k"&amp;gt;as&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nn"&amp;gt;np&amp;lt;/span&amp;gt;
+
+&amp;lt;span class="k"&amp;gt;def&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;relu&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;):&amp;lt;/span&amp;gt;
+    &amp;lt;span class="k"&amp;gt;return&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;maximum&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;0&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
+
+&amp;lt;span class="k"&amp;gt;def&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;relu_derivative&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;):&amp;lt;/span&amp;gt;
+    &amp;lt;span class="k"&amp;gt;return&amp;lt;/span&amp;gt; &amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;&amp;amp;gt;&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;0&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;astype&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="nb"&amp;gt;float&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
+
+&amp;lt;span class="c1"&amp;gt;# ============ 初始化参数 ============&amp;lt;/span&amp;gt;
+&amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;random&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;seed&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;42&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
+&amp;lt;span class="n"&amp;gt;w1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;random&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;randn&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;784&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;100&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="mf"&amp;gt;0.01&amp;lt;/span&amp;gt;   &amp;lt;span class="c1"&amp;gt;# [784, 100]&amp;lt;/span&amp;gt;
+&amp;lt;span class="n"&amp;gt;b1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;zeros&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;((&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;100&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;))&amp;lt;/span&amp;gt;                  &amp;lt;span class="c1"&amp;gt;# [1, 100]&amp;lt;/span&amp;gt;
+&amp;lt;span class="n"&amp;gt;w2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;random&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;randn&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;100&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;10&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="mf"&amp;gt;0.01&amp;lt;/span&amp;gt;    &amp;lt;span class="c1"&amp;gt;# [100, 10]&amp;lt;/span&amp;gt;
+&amp;lt;span class="n"&amp;gt;b2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;zeros&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;((&amp;lt;/span&amp;gt;&amp;lt;span class="mi"&amp;gt;1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;10&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;))&amp;lt;/span&amp;gt;                   &amp;lt;span class="c1"&amp;gt;# [1, 10]&amp;lt;/span&amp;gt;
+
+&amp;lt;span class="n"&amp;gt;alpha&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="mf"&amp;gt;0.01&amp;lt;/span&amp;gt;  &amp;lt;span class="c1"&amp;gt;# 学习率&amp;lt;/span&amp;gt;
+
+&amp;lt;span class="c1"&amp;gt;# ============ 单样本训练 ============&amp;lt;/span&amp;gt;
+&amp;lt;span class="c1"&amp;gt;# x: [1, 784] 一张图片, y: [1, 10] one-hot 标签&amp;lt;/span&amp;gt;
+&amp;lt;span class="k"&amp;gt;def&amp;lt;/span&amp;gt;&amp;lt;span class="w"&amp;gt; &amp;lt;/span&amp;gt;&amp;lt;span class="nf"&amp;gt;train_step&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;y&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;):&amp;lt;/span&amp;gt;
+    &amp;lt;span class="k"&amp;gt;global&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b1&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;,&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b2&amp;lt;/span&amp;gt;
+
+    &amp;lt;span class="c1"&amp;gt;# --- 正向传播 ---&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;l2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;@&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;+&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b1&amp;lt;/span&amp;gt;          &amp;lt;span class="c1"&amp;gt;# [1, 100]&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;l2_activated&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;relu&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;l2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;   &amp;lt;span class="c1"&amp;gt;# [1, 100]  (l2&amp;amp;#39;)&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;l3&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;l2_activated&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;@&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;+&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b2&amp;lt;/span&amp;gt;  &amp;lt;span class="c1"&amp;gt;# [1, 10]&amp;lt;/span&amp;gt;
+
+    &amp;lt;span class="c1"&amp;gt;# --- 反向传播 ---&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;delta1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;l3&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;y&amp;lt;/span&amp;gt;                                    &amp;lt;span class="c1"&amp;gt;# [1, 10]&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;w2_delta&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;l2_activated&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;T&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;@&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;delta1&amp;lt;/span&amp;gt;                 &amp;lt;span class="c1"&amp;gt;# [100, 10]&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;b2_delta&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;delta1&amp;lt;/span&amp;gt;                                  &amp;lt;span class="c1"&amp;gt;# [1, 10]&amp;lt;/span&amp;gt;
+
+    &amp;lt;span class="n"&amp;gt;delta2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;delta1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;@&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w2&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;T&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;relu_derivative&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;(&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;l2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;       &amp;lt;span class="c1"&amp;gt;# [1, 100]&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;w1_delta&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;x&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;T&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;@&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;delta2&amp;lt;/span&amp;gt;                            &amp;lt;span class="c1"&amp;gt;# [784, 100]&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;b1_delta&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;delta2&amp;lt;/span&amp;gt;                                  &amp;lt;span class="c1"&amp;gt;# [1, 100]&amp;lt;/span&amp;gt;
+
+    &amp;lt;span class="c1"&amp;gt;# --- 参数更新（梯度下降） ---&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;w2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;alpha&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w2_delta&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;b2&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;alpha&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b2_delta&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;w1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;alpha&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;w1_delta&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;b1&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;alpha&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;*&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;b1_delta&amp;lt;/span&amp;gt;
+
+    &amp;lt;span class="c1"&amp;gt;# 返回损失&amp;lt;/span&amp;gt;
+    &amp;lt;span class="n"&amp;gt;loss&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;=&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;np&amp;lt;/span&amp;gt;&amp;lt;span class="o"&amp;gt;.&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;mean&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;((&amp;lt;/span&amp;gt;&amp;lt;span class="n"&amp;gt;l3&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;-&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;y&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt; &amp;lt;span class="o"&amp;gt;**&amp;lt;/span&amp;gt; &amp;lt;span class="mi"&amp;gt;2&amp;lt;/span&amp;gt;&amp;lt;span class="p"&amp;gt;)&amp;lt;/span&amp;gt;
+    &amp;lt;span class="k"&amp;gt;return&amp;lt;/span&amp;gt; &amp;lt;span class="n"&amp;gt;loss&amp;lt;/span&amp;gt;
+&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
+
+&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;六、设计思路回顾&amp;lt;/h2&amp;gt;
+&amp;lt;h3&amp;gt;为什么需要非线性激活函数（relu）？&amp;lt;/h3&amp;gt;
+&amp;lt;div class="codehilite"&amp;gt;&amp;lt;pre&amp;gt;&amp;lt;span&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;code&amp;gt;无激活: l3 = x · w1 · w2     — 等价于 x · (w1·w2)，仍是线性，退化为单层
+有激活: l3 = relu(x · w1) · w2 — 引入了非线性，多层才有意义
+&amp;lt;/code&amp;gt;&amp;lt;/pre&amp;gt;&amp;lt;/div&amp;gt;
+
+&amp;lt;h3&amp;gt;为什么 delta2 要乘 relu 的导数？&amp;lt;/h3&amp;gt;
+&amp;lt;p&amp;gt;链式法则要求：误差流经 relu 时，relu 的导数就是一个"闸门"：&amp;lt;br /&amp;gt;
+- x &amp;amp;gt; 0 → 导数 = 1 → 误差通过&amp;lt;br /&amp;gt;
+- x ≤ 0 → 导数 = 0 → 误差阻断（因为该神经元对输出无贡献）&amp;lt;/p&amp;gt;
+&amp;lt;h3&amp;gt;为什么 w2_delta 是 &amp;lt;code&amp;gt;l2'^T · delta1&amp;lt;/code&amp;gt;？&amp;lt;/h3&amp;gt;
+&amp;lt;p&amp;gt;链式法则：&amp;lt;code&amp;gt;∂L/∂w2 = ∂L/∂l3 · ∂l3/∂w2 = delta1 · l2'^T&amp;lt;/code&amp;gt;&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;w2 连接 l2' 和 l3，每个 &amp;lt;code&amp;gt;w2[i][j]&amp;lt;/code&amp;gt; 的梯度 = &amp;lt;code&amp;gt;l2'[i] × delta1[j]&amp;lt;/code&amp;gt;，即外积。&amp;lt;/p&amp;gt;
+&amp;lt;hr /&amp;gt;
+&amp;lt;h2&amp;gt;七、总结&amp;lt;/h2&amp;gt;
+&amp;lt;p&amp;gt;```&amp;lt;br /&amp;gt;
+正向传播（Forward）：数据流动方向&amp;lt;br /&amp;gt;
+  l1 → [·w1+b1] → l2 → [relu] → l2' → [·w2+b2] → l3 → loss&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;反向传播（Backward）：误差流动方向&amp;lt;br /&amp;gt;
+  loss → delta1(l3-label) → w2/b2_delta → delta2(relu'·误差反传) → w1/b1_delta&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;梯度下降（Update）：用梯度更新参数&amp;lt;br /&amp;gt;
+  w1 -= α·w1_delta,   b1 -= α·b1_delta&amp;lt;br /&amp;gt;
+  w2 -= α·w2_delta,   b2 -= α·b2_delta&amp;lt;/p&amp;gt;
+&amp;lt;p&amp;gt;三者协同：反向传播求梯度 → 梯度下降更新参数 → 正向传播评估效果 → 循环迭代&amp;lt;/p&amp;gt;</description><pubDate>Sat, 04 Jul 2026 00:00:00 +0000</pubDate></item></channel></rss>

@@ -2,6 +2,7 @@
 import os
 import re
 import json
+import shutil
 import datetime
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
@@ -146,6 +147,13 @@ def main():
 
     os.makedirs(os.path.join(OUTPUT_DIR, "posts"), exist_ok=True)
     os.makedirs(os.path.join(OUTPUT_DIR, "categories"), exist_ok=True)
+
+    if os.path.isdir(SRC_DIR):
+        for fname in os.listdir(SRC_DIR):
+            src_path = os.path.join(SRC_DIR, fname)
+            if os.path.isfile(src_path) and not fname.endswith(".md"):
+                shutil.copy2(src_path, os.path.join(OUTPUT_DIR, "posts", fname))
+                print(f"  [ok] copied asset: {fname}")
 
     index_html = render(
         "index.html", posts=posts, intro=site_intro, base_path=""

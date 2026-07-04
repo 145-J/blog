@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多层感知机（MLP）正向与反向传播学习笔记 - 博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="../feed.xml">
+</head>
+<body>
+  <header>
+    <h1><a href="../">博客</a></h1>
+    <nav>
+      <a href="../">首页</a>
+      
+      <a href="../categories/神经网络学习笔记.html">神经网络学习笔记</a>
+      
+    </nav>
+  </header>
+  <main>
+    
+
+<article class="post">
+  <div class="post-header">
+    <h1>多层感知机（MLP）正向与反向传播学习笔记</h1>
+    <div class="meta">
+      <time>2026-07-04</time>
+      
+      &middot;
+      
+      <a href="../categories/神经网络学习笔记.html">神经网络学习笔记</a>
+      
+      
+    </div>
+  </div>
+  <div class="content">
+    <hr />
+<h2>一、网络结构总览</h2>
+<p><img alt="MLP网络结构图" src="神经网络正反传播1.png" /></p>
+<blockquote>
+<p>参数矩阵：<code>w1: [784, 100]</code>　<code>b1: [1, 100]</code>　<code>w2: [100, 10]</code>　<code>b2: [1, 10]</code></p>
+</blockquote>
+<hr />
+<h2>二、正向传播（Forward Propagation）</h2>
+<p>正向传播是<strong>从输入到输出</strong>逐层计算的过程。</p>
+<h3>步骤详解</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>输入</th>
+<th>计算</th>
+<th>输出</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Step 1</strong></td>
+<td>线性变换</td>
+<td>l1 <code>[1,784]</code></td>
+<td><code>l1 · w1 + b1</code></td>
+<td>l2 <code>[1,100]</code></td>
+<td>输入层加权求和，送入隐藏层</td>
+</tr>
+<tr>
+<td><strong>Step 2</strong></td>
+<td>激活函数</td>
+<td>l2 <code>[1,100]</code></td>
+<td><code>relu(l2)</code></td>
+<td>l2' <code>[1,100]</code></td>
+<td>非线性变换，得到隐藏层激活输出</td>
+</tr>
+<tr>
+<td><strong>Step 3</strong></td>
+<td>线性变换</td>
+<td>l2' <code>[1,100]</code></td>
+<td><code>l2' · w2 + b2</code></td>
+<td>l3 <code>[1,10]</code></td>
+<td>隐藏层输出加权求和，得到最终输出</td>
+</tr>
+<tr>
+<td><strong>Step 4</strong></td>
+<td>计算损失</td>
+<td>l3 <code>[1,10]</code></td>
+<td><code>MSE / CrossEntropy</code></td>
+<td>loss</td>
+<td>输出与标签比较，计算误差</td>
+</tr>
+</tbody>
+</table>
+<h3>正向传播流程图</h3>
+<div class="codehilite"><pre><span></span><code>   l1 [1,784]                     l1 = 输入图像（784 像素）
+      │
+      ▼
+   l1 · w1 + b1                  矩阵乘法 [1,784] × [784,100] = [1,100]
+      │                          加上偏置
+      ▼
+   l2 [1,100]                    隐藏层加权和
+      │
+      ▼
+   relu(l2)                      非线性激活: max(0, x)
+      │
+      ▼
+   l2&#39; [1,100]                   隐藏层激活输出
+      │
+      ▼
+   l2&#39; · w2 + b2                 矩阵乘法 [1,100] × [100,10] = [1,10]
+      │                          加上偏置
+      ▼
+   l3 [1,10]                     输出层结果（10个类别的原始得分）
+      │
+      ▼
+   与标签比较 → 计算 loss
+</code></pre></div>
+
+<h3>关键理解</h3>
+<ul>
+<li><strong><code>l1 · w1</code></strong>：<code>[1,784] @ [784,100] → [1,100]</code>，每个隐藏神经元接收 784 个输入的加权和</li>
+<li><strong><code>relu</code></strong>：<code>max(0, x)</code>，将负值置零，引入非线性，否则多层 = 单层</li>
+<li><strong><code>l2' · w2</code></strong>：<code>[1,100] @ [100,10] → [1,10]</code>，每个输出神经元接收 100 个隐藏信号的加权和</li>
+</ul>
+<hr />
+<h2>三、反向传播（Backward Propagation）</h2>
+<p>反向传播是<strong>从输出到输入</strong>逐层计算梯度的过程，核心是<strong>链式法则</strong>。</p>
+<h3>步骤详解</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>变量</th>
+<th>形状</th>
+<th>计算公式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Step 1</strong></td>
+<td><code>delta1</code></td>
+<td><code>[1, 10]</code></td>
+<td><code>l3 - label</code>（直接相减）</td>
+<td>输出层误差 = 预测值 - 真实标签</td>
+</tr>
+<tr>
+<td><strong>Step 2</strong></td>
+<td><code>w2_delta</code></td>
+<td><code>[100, 10]</code></td>
+<td><code>l2'^T · delta1</code></td>
+<td>w2 的梯度 = 激活输出转置 × 输出误差</td>
+</tr>
+<tr>
+<td><strong>Step 3</strong></td>
+<td><code>b2_delta</code></td>
+<td><code>[1, 10]</code></td>
+<td><code>sum(delta1, axis=0)</code></td>
+<td>b2 的梯度 = delta1 求和（或直接取 delta1）</td>
+</tr>
+<tr>
+<td><strong>Step 4</strong></td>
+<td><code>delta2</code></td>
+<td><code>[1, 100]</code></td>
+<td><code>relu'(l2) * delta1 · w2^T</code></td>
+<td>隐藏层误差 = 激活导数 × 误差反向传播</td>
+</tr>
+<tr>
+<td><strong>Step 5</strong></td>
+<td><code>w1_delta</code></td>
+<td><code>[784, 100]</code></td>
+<td><code>l1^T · delta2</code></td>
+<td>w1 的梯度 = 输入转置 × 隐藏层误差</td>
+</tr>
+<tr>
+<td><strong>Step 6</strong></td>
+<td><code>b1_delta</code></td>
+<td><code>[1, 100]</code></td>
+<td><code>sum(delta2, axis=0)</code></td>
+<td>b1 的梯度 = delta2 求和</td>
+</tr>
+</tbody>
+</table>
+<h3>反向传播流程图</h3>
+<div class="codehilite"><pre><span></span><code>   l3 [1,10]  对比  label [1,10]
+      │
+      ▼
+   delta1 = l3 - label           [1, 10]  输出层误差
+      │
+      ├──────────────────────────────────┐
+      │                                  │
+      ▼                                  ▼
+   b2_delta = delta1               w2_delta = l2&#39;^T · delta1
+   [1, 10]                         [100, 10]  (外积)
+      │                                  │
+      │    ┌─────────────────────────────┘
+      │    │
+      ▼    ▼
+   delta2 = relu&#39;(l2) * (delta1 · w2^T)
+   [1, 100]
+   relu导数逐元素乘误差反向传播
+      │
+      ├──────────────────────────────────┐
+      │                                  │
+      ▼                                  ▼
+   b1_delta = delta2               w1_delta = l1^T · delta2
+   [1, 100]                        [784, 100]  (外积)
+</code></pre></div>
+
+<hr />
+<h2>四、核心公式推导</h2>
+<h3>4.1 链式法则的本质</h3>
+<p>对于三层网络，损失 L 对 w1 的梯度：</p>
+<div class="codehilite"><pre><span></span><code>∂L/∂w1 = ∂L/∂l3 · ∂l3/∂l2&#39; · ∂l2&#39;/∂l2 · ∂l2/∂w1
+         ↑delta1     ↑w2        ↑relu&#39;     ↑l1
+</code></pre></div>
+
+<p>每一项都有明确的含义：<br />
+- <code>∂L/∂l3</code> — 损失对输出的导数 → delta1<br />
+- <code>∂l3/∂l2'</code> — 输出对隐藏的导数 → w2^T<br />
+- <code>∂l2'/∂l2</code> — 激活函数导数 → relu'(l2)<br />
+- <code>∂l2/∂w1</code> — 隐藏层对权重的导数 → l1^T</p>
+<h3>4.2 relu 导数</h3>
+<div class="codehilite"><pre><span></span><code><span class="nv">relu</span><span class="ss">(</span><span class="nv">x</span><span class="ss">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">max</span><span class="ss">(</span><span class="mi">0</span>,<span class="w"> </span><span class="nv">x</span><span class="ss">)</span>
+<span class="nv">relu</span><span class="err">&#39;(x) = 1  (if x &gt; 0)</span>
+<span class="err">         = 0  (if x ≤ 0)</span>
+</code></pre></div>
+
+<h3>4.3 矩阵形状验证</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>左矩阵</th>
+<th>右矩阵</th>
+<th>结果</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l1 · w1</code></td>
+<td>1×784</td>
+<td>784×100</td>
+<td>1×100</td>
+<td>784 对消 ✓</td>
+</tr>
+<tr>
+<td><code>l2' · w2</code></td>
+<td>1×100</td>
+<td>100×10</td>
+<td>1×10</td>
+<td>100 对消 ✓</td>
+</tr>
+<tr>
+<td><code>l2'^T · delta1</code></td>
+<td>100×1</td>
+<td>1×10</td>
+<td>100×10</td>
+<td>外积得到 w2 梯度 ✓</td>
+</tr>
+<tr>
+<td><code>delta1 · w2^T</code></td>
+<td>1×10</td>
+<td>10×100</td>
+<td>1×100</td>
+<td>误差反传回隐藏层 ✓</td>
+</tr>
+<tr>
+<td><code>l1^T · delta2</code></td>
+<td>784×1</td>
+<td>1×100</td>
+<td>784×100</td>
+<td>外积得到 w1 梯度 ✓</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、Python 代码实现</h2>
+<div class="codehilite"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">relu</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">relu_derivative</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="c1"># ============ 初始化参数 ============</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">w1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">784</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.01</span>   <span class="c1"># [784, 100]</span>
+<span class="n">b1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>                  <span class="c1"># [1, 100]</span>
+<span class="n">w2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.01</span>    <span class="c1"># [100, 10]</span>
+<span class="n">b2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>                   <span class="c1"># [1, 10]</span>
+
+<span class="n">alpha</span> <span class="o">=</span> <span class="mf">0.01</span>  <span class="c1"># 学习率</span>
+
+<span class="c1"># ============ 单样本训练 ============</span>
+<span class="c1"># x: [1, 784] 一张图片, y: [1, 10] one-hot 标签</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">train_step</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">w1</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">w2</span><span class="p">,</span> <span class="n">b2</span>
+
+    <span class="c1"># --- 正向传播 ---</span>
+    <span class="n">l2</span> <span class="o">=</span> <span class="n">x</span> <span class="o">@</span> <span class="n">w1</span> <span class="o">+</span> <span class="n">b1</span>          <span class="c1"># [1, 100]</span>
+    <span class="n">l2_activated</span> <span class="o">=</span> <span class="n">relu</span><span class="p">(</span><span class="n">l2</span><span class="p">)</span>   <span class="c1"># [1, 100]  (l2&#39;)</span>
+    <span class="n">l3</span> <span class="o">=</span> <span class="n">l2_activated</span> <span class="o">@</span> <span class="n">w2</span> <span class="o">+</span> <span class="n">b2</span>  <span class="c1"># [1, 10]</span>
+
+    <span class="c1"># --- 反向传播 ---</span>
+    <span class="n">delta1</span> <span class="o">=</span> <span class="n">l3</span> <span class="o">-</span> <span class="n">y</span>                                    <span class="c1"># [1, 10]</span>
+    <span class="n">w2_delta</span> <span class="o">=</span> <span class="n">l2_activated</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">delta1</span>                 <span class="c1"># [100, 10]</span>
+    <span class="n">b2_delta</span> <span class="o">=</span> <span class="n">delta1</span>                                  <span class="c1"># [1, 10]</span>
+
+    <span class="n">delta2</span> <span class="o">=</span> <span class="n">delta1</span> <span class="o">@</span> <span class="n">w2</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="n">relu_derivative</span><span class="p">(</span><span class="n">l2</span><span class="p">)</span>       <span class="c1"># [1, 100]</span>
+    <span class="n">w1_delta</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">delta2</span>                            <span class="c1"># [784, 100]</span>
+    <span class="n">b1_delta</span> <span class="o">=</span> <span class="n">delta2</span>                                  <span class="c1"># [1, 100]</span>
+
+    <span class="c1"># --- 参数更新（梯度下降） ---</span>
+    <span class="n">w2</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">w2_delta</span>
+    <span class="n">b2</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">b2_delta</span>
+    <span class="n">w1</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">w1_delta</span>
+    <span class="n">b1</span> <span class="o">-=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="n">b1_delta</span>
+
+    <span class="c1"># 返回损失</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">l3</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">loss</span>
+</code></pre></div>
+
+<hr />
+<h2>六、设计思路回顾</h2>
+<h3>为什么需要非线性激活函数（relu）？</h3>
+<div class="codehilite"><pre><span></span><code>无激活: l3 = x · w1 · w2     — 等价于 x · (w1·w2)，仍是线性，退化为单层
+有激活: l3 = relu(x · w1) · w2 — 引入了非线性，多层才有意义
+</code></pre></div>
+
+<h3>为什么 delta2 要乘 relu 的导数？</h3>
+<p>链式法则要求：误差流经 relu 时，relu 的导数就是一个"闸门"：<br />
+- x &gt; 0 → 导数 = 1 → 误差通过<br />
+- x ≤ 0 → 导数 = 0 → 误差阻断（因为该神经元对输出无贡献）</p>
+<h3>为什么 w2_delta 是 <code>l2'^T · delta1</code>？</h3>
+<p>链式法则：<code>∂L/∂w2 = ∂L/∂l3 · ∂l3/∂w2 = delta1 · l2'^T</code></p>
+<p>w2 连接 l2' 和 l3，每个 <code>w2[i][j]</code> 的梯度 = <code>l2'[i] × delta1[j]</code>，即外积。</p>
+<hr />
+<h2>七、总结</h2>
+<p>```<br />
+正向传播（Forward）：数据流动方向<br />
+  l1 → [·w1+b1] → l2 → [relu] → l2' → [·w2+b2] → l3 → loss</p>
+<p>反向传播（Backward）：误差流动方向<br />
+  loss → delta1(l3-label) → w2/b2_delta → delta2(relu'·误差反传) → w1/b1_delta</p>
+<p>梯度下降（Update）：用梯度更新参数<br />
+  w1 -= α·w1_delta,   b1 -= α·b1_delta<br />
+  w2 -= α·w2_delta,   b2 -= α·b2_delta</p>
+<p>三者协同：反向传播求梯度 → 梯度下降更新参数 → 正向传播评估效果 → 循环迭代</p>
+  </div>
+</article>
+
+
+  </main>
+  <footer>
+    <p>Powered by bearblog-style static generator</p>
+  </footer>
+</body>
+</html>
